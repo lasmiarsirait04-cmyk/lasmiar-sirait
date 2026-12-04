@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday - Bapak Pangidoan</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+  --blue: #a9c9ff;
+  --light: #e8f1ff;
+  --lavender: #c9b6ff;
+  --dark: #080d20;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+body {
+  background: var(--dark);
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* SETIAP HALAMAN */
+.scene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 55px 25px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: radial-gradient(
+    ellipse at center,
+    #202d59,
+    #10172f 55%,
+    #080d20
+  );
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.scene.active {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.scene:before {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 1px solid #a9c9ff55;
+  pointer-events: none;
+}
+
+.scene:after {
+  content: "";
+  position: absolute;
+  inset: 23px;
+  border: 1px solid #c9b6ff33;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 5;
+  width: min(700px, 100%);
+}
+
+.kicker {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--blue);
+  margin-bottom: 22px;
+  animation: rise 1s .3s both;
+}
+
+h1, h2, .serif {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+}
+
+.hero-title {
+  font-size: clamp(55px, 12vw, 105px);
+  line-height: .9;
+  letter-spacing: 3px;
+  background: linear-gradient(
+    120deg,
+    #a9c9ff,
+    #ffffff,
+    #c9b6ff,
+    #a9c9ff
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 5s linear infinite, rise 1.5s .4s both;
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gold-rule {
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--blue),
+    transparent
+  );
+  margin: 27px auto;
+}
+
+.recipient {
+  color: #e8f1ff;
+  letter-spacing: 3px;
+  line-height: 1.7;
+  font-size: clamp(14px, 3.5vw, 23px);
+  animation: rise 1.2s 1s both;
+}
+
+.date {
+  color: var(--lavender);
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-top: 25px;
+}
+
+button {
+  margin-top: 32px;
+  padding: 14px 30px;
+  border: 1px solid #a9c9ff99;
+  background: #a9c9ff12;
+  color: white;
+  font: 500 10px 'Montserrat', sans-serif;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: .4s;
+}
+
+button:hover {
+  background: var(--blue);
+  color: #10172f;
+  box-shadow: 0 0 25px #a9c9ff88;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+/* CAHAYA */
+.light-beam {
+  position: fixed;
+  top: -30%;
+  left: -50%;
+  width: 35%;
+  height: 160%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a9c9ff22,
+    transparent
+  );
+  transform: rotate(25deg);
+  animation: beam 9s infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+@keyframes beam {
+  to { left: 130%; }
+}
+
+/* PARTIKEL */
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #d8e7ff;
+  box-shadow: 0 0 10px #a9c9ff;
+  animation: twinkle var(--duration, 3s) infinite;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: .1;
+    transform: scale(.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.8);
+  }
+}
+
+/* SLIDE 1 */
+#scene1 {
+  background: radial-gradient(
+    ellipse at center,
+    #344879,
+    #172448 55%,
+    #080d20
+  );
+}
+
+.decor-circle {
+  position: absolute;
+  border: 1px solid #a9c9ff55;
+  border-radius: 50%;
+  animation: rotate 25s linear infinite;
+}
+
+.circle-one {
+  width: 370px;
+  height: 370px;
+}
+
+.circle-two {
+  width: 470px;
+  height: 470px;
+  border-style: dashed;
+  animation-direction: reverse;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+.corner-star {
+  position: absolute;
+  color: #d7e5ff;
+  font-size: 23px;
+  text-shadow: 0 0 15px #a9c9ff;
+  animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    opacity: .4;
+    transform: scale(1.4) rotate(45deg);
+  }
+}
+
+.star-one { top: 14%; left: 15%; }
+.star-two { top: 20%; right: 13%; }
+.star-three { bottom: 17%; left: 13%; }
+.star-four { bottom: 13%; right: 15%; }
+.star-five { top: 45%; left: 7%; }
+.star-six { top: 48%; right: 7%; }
+
+.firework {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  box-shadow:
+    0 -35px #dceaff,
+    25px -25px #c9b6ff,
+    35px 0 #dceaff,
+    25px 25px #c9b6ff,
+    0 35px #dceaff,
+    -25px 25px #c9b6ff,
+    -35px 0 #dceaff,
+    -25px -25px #c9b6ff;
+  animation: firework 1.8s infinite;
+}
+
+@keyframes firework {
+  0% {
+    transform: scale(.1);
+    opacity: 0;
+  }
+  30% { opacity: 1; }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* BALON */
+.balloon {
+  position: absolute;
+  bottom: -130px;
+  width: 43px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(
+    120deg,
+    #8daeff,
+    #e0eaff,
+    #b7a2f4
+  );
+  box-shadow: 0 0 18px #a9c9ff66;
+  animation: balloonUp var(--speed, 12s) linear forwards;
+  z-index: 2;
+}
+
+.balloon:after {
+  content: "";
+  position: absolute;
+  top: 56px;
+  left: 21px;
+  width: 1px;
+  height: 75px;
+  background: #c9d9ff88;
+}
+
+@keyframes balloonUp {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% { opacity: .9; }
+  100% {
+    transform: translateY(-125vh);
+    opacity: 0;
+  }
+}
+
+/* CONFETTI */
+.confetti {
+  position: absolute;
+  top: -20px;
+  width: 6px;
+  height: 12px;
+  animation: fall var(--speed, 5s) linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* SLIDE 2 */
+.message-box {
+  max-width: 590px;
+  margin: 30px auto 0;
+  padding: 35px 30px;
+  border: 1px solid #a9c9ff66;
+  background: linear-gradient(
+    145deg,
+    #ffffff12,
+    #ffffff04
+  );
+  box-shadow: 0 20px 60px #0005;
+  animation: rise 1.2s .5s both;
+}
+
+.message-title {
+  font-size: clamp(30px, 6vw, 44px);
+  color: var(--blue);
+  margin-bottom: 20px;
+}
+
+.message-text {
+  font-size: 14px;
+  line-height: 2;
+  font-weight: 300;
+  color: #e8edff;
+}
+
+.message-highlight {
+  margin-top: 20px;
+  color: var(--lavender);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* SLIDE 3 - KUE */
+.cake-wrap {
+  position: relative;
+  width: 250px;
+  height: 230px;
+  margin: 25px auto 0;
+  animation: rise 1.2s .3s both;
+}
+
+.plate {
+  position: absolute;
+  width: 245px;
+  height: 22px;
+  bottom: 0;
+  left: 3px;
+  border-radius: 50%;
+  background: linear-gradient(#e8edff, #9aaddd);
+}
+
+.cake-bottom {
+  position: absolute;
+  width: 200px;
+  height: 80px;
+  bottom: 13px;
+  left: 25px;
+  border-radius: 9px 9px 16px 16px;
+  background: linear-gradient(
+    100deg,
+    #555e9d,
+    #aebeff,
+    #555e9d
+  );
+}
+
+.cake-middle {
+  position: absolute;
+  width: 200px;
+  height: 27px;
+  bottom: 76px;
+  left: 25px;
+  border-radius: 50%;
+  background: linear-gradient(#fff, #c9d9ff);
+}
+
+.cake-icing {
+  position: absolute;
+  width: 200px;
+  height: 17px;
+  bottom: 69px;
+  left: 25px;
+  background: #e8edff;
+  border-radius: 0 0 50% 50%;
+}
+
+.cake-top {
+  position: absolute;
+  width: 200px;
+  height: 35px;
+  bottom: 88px;
+  left: 25px;
+  border-radius: 50%;
+  background: linear-gradient(120deg, #fff, #c9d9ff);
+}
+
+.cake-decoration {
+  position: absolute;
+  bottom: 33px;
+  left: 45px;
+  width: 160px;
+  height: 3px;
+  background: #e8edff;
+  box-shadow: 0 10px 0 #e8edff;
+}
+
+.candle {
+  position: absolute;
+  width: 10px;
+  height: 43px;
+  bottom: 117px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff 0 5px,
+    #9b9fe0 5px 9px
+  );
+  z-index: 5;
+}
+
+.candle-one { left: 75px; }
+.candle-two { left: 120px; }
+.candle-three { left: 165px; }
+
+.flame {
+  position: absolute;
+  top: -23px;
+  left: -2px;
+  width: 14px;
+  height: 21px;
+  background: radial-gradient(
+    ellipse,
+    #fff8c7,
+    #ffbf43,
+    #ed741c
+  );
+  border-radius: 50%;
+  box-shadow:
+    0 0 12px #ffb52e,
+    0 0 25px #ff9e25;
+  animation: flicker .25s infinite alternate;
+}
+
+@keyframes flicker {
+  to {
+    transform: rotate(7deg) scale(1.1);
+  }
+}
+
+.smoke {
+  position: absolute;
+  top: -28px;
+  left: 3px;
+  width: 9px;
+  height: 24px;
+  border-right: 2px solid #ccc;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.smoke.show {
+  animation: smokeUp 2s forwards;
+}
+
+@keyframes smokeUp {
+  to {
+    opacity: 0;
+    transform: translateY(-45px) scale(2.4);
+  }
+}
+
+.cake-caption {
+  color: var(--blue);
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-top: 18px;
+  min-height: 20px;
+}
+
+/* SLIDE 4 */
+.verse-card {
+  max-width: 620px;
+  margin: 25px auto;
+  padding: 35px 25px;
+  border-top: 1px solid var(--blue);
+  border-bottom: 1px solid var(--lavender);
+  background: #ffffff08;
+  animation: rise 1.2s .4s both;
+}
+
+.verse-title {
+  font-size: 35px;
+  color: var(--blue);
+  margin-bottom: 18px;
+}
+
+.verse-text {
+  font: italic clamp(19px, 4vw, 27px)/1.7
+    'Cormorant Garamond', serif;
+  color: #e8edff;
+}
+
+.prayer {
+  color: #d2d9f4;
+  font-size: 13px;
+  line-height: 2;
+  margin-top: 22px;
+}
+
+.signature {
+  font: 500 24px 'Cormorant Garamond', serif;
+  color: var(--lavender);
+  letter-spacing: 2px;
+  margin-top: 28px;
+}
+
+.signature small {
+  display: block;
+  font: 10px 'Montserrat', sans-serif;
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+}
+
+/* TITIK SLIDE */
+.dots {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #58658c;
+  transition: .4s;
+}
+
+.dot.active {
+  width: 23px;
+  border-radius: 5px;
+  background: var(--blue);
+  box-shadow: 0 0 12px #a9c9ff88;
+}
+
+/* RESPONSIVE */
+@media(max-width:500px) {
+  .message-box {
+    padding: 30px 22px;
+  }
+
+  .message-text,
+  .message-highlight {
+    font-size: 13px;
+  }
+
+  .circle-one {
+    width: 270px;
+    height: 270px;
+  }
+
+  .circle-two {
+    width: 330px;
+    height: 330px;
+  }
+
+  #scene1 .hero-title {
+    font-size: clamp(50px, 13vw, 85px);
+  }
+
+  .kicker {
+    letter-spacing: 3px;
+  }
+}
+
+@media(max-height:650px) {
+  .scene {
+    padding-top: 35px;
+    padding-bottom: 50px;
+  }
+
+  .cake-wrap {
+    transform: scale(.82);
+    margin-top: 5px;
+    margin-bottom: -25px;
+  }
+
+  .verse-card {
+    margin: 12px auto;
+    padding: 20px;
+  }
+
+  .message-box {
+    margin-top: 15px;
+    padding: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="light-beam"></div>
+
+<!-- SLIDE 1: PEMBUKAAN -->
+<section class="scene active" id="scene1">
+
+  <div class="decor-circle circle-one"></div>
+  <div class="decor-circle circle-two"></div>
+
+  <span class="corner-star star-one">✦</span>
+  <span class="corner-star star-two">✧</span>
+  <span class="corner-star star-three">✦</span>
+  <span class="corner-star star-four">✧</span>
+  <span class="corner-star star-five">✦</span>
+  <span class="corner-star star-six">✦</span>
+
+  <div class="firework" style="top:20%;left:20%"></div>
+  <div class="firework" style="top:25%;right:20%"></div>
+  <div class="firework" style="bottom:22%;left:25%"></div>
+  <div class="firework" style="bottom:20%;right:24%"></div>
+
+  <div class="content">
+
+    <h1 class="hero-title">HAPPY<br>BIRTHDAY</h1>
+
+    <div class="gold-rule"></div>
+
+    <div class="recipient">
+      BAPAK PANGIDOAN.A.AMBARITA,S.KOM.M.A.P
+    </div>
+
+    <div class="date">04 DECEMBER 2026</div>
+
+  </div>
+</section>
+
+<!-- SLIDE 2: UCAPAN -->
+<section class="scene" id="scene2">
+  <div class="content">
+
+    <div class="kicker">WITH WARMEST WISHES</div>
+
+    <div class="message-box">
+      <h2 class="message-title">
+        Selamat Ulang Tahun, Pak!
+      </h2>
+
+      <div class="gold-rule"></div>
+
+      <p class="message-text">
+        Semoga selalu sehat, panjang umur, dan bahagia.
+        Semoga di usia yang baru ini makin banyak hal baik
+        yang datang dan semua harapan Bapak bisa terwujud.
+      </p>
+
+      <p class="message-highlight">
+        Semoga apa pun yang sedang Bapak usahakan berjalan lancar,
+        dan satu per satu harapan Bapak bisa menjadi kenyataan.
+      </p>
+    </div>
+
+    <button onclick="showScene(3)">NEXT</button>
+
+  </div>
+</section>
+
+<!-- SLIDE 3: KUE ULANG TAHUN -->
+<section class="scene" id="scene3">
+  <div class="content">
+
+    <div class="kicker">A LITTLE BIRTHDAY MOMENT</div>
+
+    <h2 class="serif"
+        style="font-size:42px;color:var(--blue)">
+      Make a Wish
+    </h2>
+
+    <p style="font-size:13px;color:#c9d9ff;margin-top:8px">
+      Semoga semua harapan baik menjadi kenyataan.
+    </p>
+
+    <div class="cake-wrap">
+
+      <div class="candle candle-one">
+        <div class="flame"></div>
+        <div class="smoke"></div>
+      </div>
+
+      <div class="candle candle-two">
+        <div class="flame"></div>
+        <div class="smoke"></div>
+      </div>
+
+      <div class="candle candle-three">
+        <div class="flame"></div>
+        <div class="smoke"></div>
+      </div>
+
+      <div class="cake-top"></div>
+      <div class="cake-icing"></div>
+      <div class="cake-middle"></div>
+      <div class="cake-decoration"></div>
+      <div class="cake-bottom"></div>
+      <div class="plate"></div>
+
+    </div>
+
+    <div class="cake-caption" id="cakeCaption">
+      MAKE A WISH...
+    </div>
+
+    <button onclick="showScene(4)">NEXT</button>
+
+  </div>
+</section>
+
+<!-- SLIDE 4: PENUTUP -->
+<section class="scene" id="scene4">
+  <div class="content">
+
+    <div class="kicker">A PRAYER AND A BLESSING</div>
+
+    <div class="verse-card">
+      <h2 class="verse-title">Amsal 3:16</h2>
+
+      <p class="verse-text">
+        “Umur panjang ada di tangan kanannya,
+        di tangan kirinya kekayaan dan kehormatan.”
+      </p>
+
+      <p class="prayer">
+        Kiranya Tuhan selalu menjaga, memberkati,
+        dan menyertai setiap langkah Bapak.
+      </p>
+    </div>
+
+    <p style="font-size:10px;letter-spacing:4px;color:#a9c9ff">
+      SELAMAT ULANG TAHUN, PAK!
+    </p>
+
+    <div class="signature">
+      <small>DARI</small>
+      Silvia Panggabean
+    </div>
+
+    <button onclick="restart()">REPLAY</button>
+
+  </div>
+</section>
+
+<!-- TITIK HALAMAN -->
+<div class="dots">
+  <span class="dot active"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+</div>
+
+<script>
+let currentScene = 1;
+let candleTimer = null;
+let balloonTimer = null;
+
+const scenes = document.querySelectorAll(".scene");
+const dots = document.querySelectorAll(".dot");
+
+// MEMBUAT PARTIKEL
+scenes.forEach(scene => {
+  for (let i = 0; i < 32; i++) {
+    const p = document.createElement("span");
+
+    p.className = "particle";
+    p.style.left = Math.random() * 100 + "%";
+    p.style.top = Math.random() * 100 + "%";
+    p.style.setProperty(
+      "--duration",
+      (2 + Math.random() * 4) + "s"
+    );
+    p.style.animationDelay = Math.random() * 4 + "s";
+
+    scene.appendChild(p);
+  }
+});
+
+// MEMBUAT BALON
+function createBalloon() {
+  if (currentScene !== 1) return;
+
+  const b = document.createElement("div");
+  b.className = "balloon";
+
+  b.style.left = (3 + Math.random() * 94) + "%";
+  b.style.setProperty(
+    "--speed",
+    (9 + Math.random() * 7) + "s"
+  );
+
+  document.getElementById("scene1").appendChild(b);
+
+  setTimeout(() => b.remove(), 17000);
+}
+
+function startBalloons() {
+  clearInterval(balloonTimer);
+
+  if (currentScene !== 1) return;
+
+  for (let i = 0; i < 15; i++) {
+    setTimeout(createBalloon, i * 180);
+  }
+
+  balloonTimer = setInterval(createBalloon, 550);
+}
+
+// MEMBUAT CONFETTI
+function confettiBurst() {
+  const scene = document.getElementById("scene4");
+
+  for (let i = 0; i < 100; i++) {
+    const c = document.createElement("span");
+
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "%";
+
+    c.style.background = [
+      "#a9c9ff",
+      "#c9b6ff",
+      "#e8f1ff",
+      "#829bd1",
+      "#ffffff"
+    ][Math.floor(Math.random() * 5)];
+
+    c.style.setProperty(
+      "--speed",
+      (3 + Math.random() * 4) + "s"
+    );
+
+    scene.appendChild(c);
+
+    setTimeout(() => c.remove(), 8000);
+  }
+}
+
+// MENGATUR LILIN
+function resetCandles() {
+  document.querySelectorAll(".candle").forEach(c => {
+    c.querySelector(".flame").style.display = "block";
+    c.querySelector(".smoke").classList.remove("show");
+  });
+
+  document.getElementById("cakeCaption").textContent =
+    "MAKE A WISH...";
+}
+
+// MEMADAMKAN LILIN
+function extinguishCandles() {
+  if (currentScene !== 3) return;
+
+  document.querySelectorAll(".candle").forEach(c => {
+    c.querySelector(".flame").style.display = "none";
+    c.querySelector(".smoke").classList.add("show");
+  });
+
+  document.getElementById("cakeCaption").textContent =
+    "WISHES COME TRUE";
+}
+
+// MENGATUR HALAMAN AKTIF
+function setActiveScene(n) {
+  if (currentScene === n) return;
+
+  clearTimeout(candleTimer);
+  clearInterval(balloonTimer);
+
+  currentScene = n;
+
+  scenes.forEach(s => s.classList.remove("active"));
+  dots.forEach(d => d.classList.remove("active"));
+
+  document.getElementById("scene" + n).classList.add("active");
+  dots[n - 1].classList.add("active");
+
+  if (n === 1) {
+    startBalloons();
+  }
+
+  if (n === 3) {
+    resetCandles();
+    candleTimer = setTimeout(extinguishCandles, 3000);
+  }
+
+  if (n === 4) {
+    confettiBurst();
+  }
+}
+
+// PINDAH HALAMAN DENGAN TOMBOL
+function showScene(n) {
+  if (n < 1 || n > 4) return;
+
+  setActiveScene(n);
+
+  document.getElementById("scene" + n).scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+// MENDETEKSI HALAMAN SAAT DIGESER MANUAL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+      const n = Number(entry.target.id.replace("scene", ""));
+
+      if (n !== currentScene) {
+        setActiveScene(n);
+      }
+    }
+  });
+}, {
+  threshold: [0.6]
+});
+
+scenes.forEach(scene => observer.observe(scene));
+
+// MENGULANG DARI AWAL
+function restart() {
+  clearTimeout(candleTimer);
+  clearInterval(balloonTimer);
+
+  resetCandles();
+  showScene(1);
+}
+
+// MEMULAI ANIMASI
+startBalloons();
+</script>
+
+</body>
+</html>
